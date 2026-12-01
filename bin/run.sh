@@ -33,7 +33,7 @@ export MAILPIT_ENDPOINT_BASE=http://atoolo-e2e-test:${MAILPIT_HTTP_MAPPING_PORT}
 #docker compose --project-name ${DOCKER_COMPOSE_PROJECT_NAME} build --no-cache
 docker compose --project-name "${DOCKER_COMPOSE_PROJECT_NAME}" stop
 docker compose --project-name "${DOCKER_COMPOSE_PROJECT_NAME}" rm -f
-docker compose --project-name "${DOCKER_COMPOSE_PROJECT_NAME}" up -d
+docker compose --project-name "${DOCKER_COMPOSE_PROJECT_NAME}" up -d || exit 1
 sleep 5 # wait for the containers to start
 docker compose --project-name "${DOCKER_COMPOSE_PROJECT_NAME}" exec -u root php /tools/setup.sh
 
