@@ -33,4 +33,7 @@ jobs:
           sudo echo "127.0.0.1 atoolo-e2e-test www-atoolo-e2e-test ies-atoolo-e2e-test" | sudo tee -a /etc/hosts
 
       - name: Test PHP(${{ matrix.phpVersions }})
+        env:
+          # phive queries the GitHub API; unauthenticated requests are rate limited (HTTP 403)
+          GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: MATRIX_PHP_VERSION=${{ matrix.phpVersions }} bin/run.sh
