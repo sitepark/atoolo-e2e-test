@@ -31,7 +31,10 @@ ENV COMPOSER_HOME /apps/.composer
 
 # Symfony-CLI
 RUN set -ex; \
-   curl -sS https://get.symfony.com/cli/installer | bash; \
+   for i in 1 2 3; do \
+     curl -sS https://get.symfony.com/cli/installer | bash && break; \
+     sleep 10; \
+   done; \
    mv /root/.config/symfony-cli/bin/symfony /usr/local/bin/symfony;
 
 # .bashrc
