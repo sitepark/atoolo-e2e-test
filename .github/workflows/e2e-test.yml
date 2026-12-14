@@ -36,4 +36,7 @@ jobs:
         env:
           # phive queries the GitHub API; unauthenticated requests are rate limited (HTTP 403)
           GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # composer in the php container (docker/php/bin/install-app.sh) downloads the atoolo
+          # bundles from GitHub; unauthenticated it fails with "Could not authenticate against github.com"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: MATRIX_PHP_VERSION=${{ matrix.phpVersions }} bin/run.sh
